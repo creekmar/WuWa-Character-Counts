@@ -16,7 +16,6 @@ def find_char_word_counts():
     page = requests.get(URL)
     soup = BeautifulSoup(page.content, "html.parser")
     for lst in soup.find_all("ul", class_="list"):
-        print("HEHEH")
         # for each character, get their webpage and scrape their kit descriptions
         for child in lst.find_all("li"):
             char_name = child.a["href"].split("/")[-1]
@@ -61,7 +60,7 @@ def save_results():
     f = open("Wuwa_char_word_counts.txt", "w", encoding="utf-8")
     sorted_dict = dict(sorted_list)
     for key in sorted_dict:
-        f.write(f"{key}: {sorted_dict[key]}")
+        f.write(f"{key}: {sorted_dict[key]}\n")
     f.close()
 
     plt.figure(figsize=(10, 5))
@@ -77,4 +76,5 @@ def save_results():
         
 if __name__ == "__main__":
     find_char_word_counts()
-    save_results()  
+    save_results() 
+    print("saved results to Wuwa_char_word_counts.txt and Wuwa_char_word_counts.png") 
